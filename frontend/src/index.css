@@ -1,0 +1,136 @@
+/* Basic global styles to approximate the design
+	 - Lightweight, no Tailwind required here so preview works out of the box
+*/
+:root{
+	/* Light theme variables */
+	--page-bg: linear-gradient(180deg,#eef2ff 0%, #f6fbff 100%);
+	--panel: #f8fafc; /* soft off-white panel */
+	--panel-contrast: #eef2ff;
+	--muted:#374151;
+	--accent-primary: #7c3aed; /* purple */
+	--accent-secondary: #3b82f6; /* blue */
+	--card-shadow: 0 10px 30px rgba(2,6,23,0.06);
+	/* variables used by Sidebar.module.css for consistent theming */
+	--card-bg: #5c6fac; /* soft card tint */
+	--panel-dark: #748fbd;
+	--purple-start: #a972e4;
+	--purple-end: #806eca;
+	--blue-start: #dbeafe;
+	--blue-end: #bfdbfe;
+	--easy-start: #ecfdf5; /* green */
+	--easy-end: #dcfce7;
+	--easy-text: #065f46;
+	--medium-start: #fff7ed; /* orange */
+	--medium-end: #fff1e6;
+	--medium-text: #9a5800;
+	--hard-start: #fff1f2; /* red */
+	--hard-end: #ffe4e6;
+	--hard-text: #9f1239;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+	margin:0;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: var(--page-bg);
+	color: #0f172a;
+}
+
+/* Dark theme overrides: add the 'dark' class to <html> or <body> */
+:root.dark{
+	--page-bg: linear-gradient(180deg,#061026 0%, #071335 100%);
+	--panel: #0b1220; /* dark panel */
+	--panel-contrast: #0f1726;
+	--muted: #9ca3af;
+	--accent-primary: #a78bfa; /* lighter purple */
+	--accent-secondary: #60a5fa; /* lighter blue */
+	--card-shadow: 0 10px 30px rgba(2,6,23,0.4);
+	/* Sidebar vars for dark mode */
+	--card-bg: #091224;
+	--panel-dark: #0f1726;
+	--purple-start: #2b1453;
+	--purple-end: #2b2350;
+	--blue-start: #05203a;
+	--blue-end: #04315a;
+	--easy-start: #052e16;
+	--easy-end: #06361a;
+	--easy-text: #7ee787;
+	--medium-start: #3a1f05;
+	--medium-end: #4b2708;
+	--medium-text: #ffbf7d;
+	--hard-start: #3b0b12;
+	--hard-end: #4b0f18;
+	--hard-text: #ff9aa2;
+}
+
+.app-shell{
+	display:flex;
+	flex-direction:column;
+	min-height:100vh;
+}
+
+.topbar{
+	height:64px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding:0 20px;
+	background: transparent;
+	border-bottom: 1px solid rgba(2,6,23,0.04);
+}
+
+.topbar .title{
+	font-weight:700;
+	padding:8px 18px;
+	border-radius:22px;
+	background: linear-gradient(90deg,#e6e9ff,#fff1ff);
+	box-shadow: 0 4px 18px rgba(99,102,241,0.08);
+}
+
+.page-body{
+	display:flex;
+	gap:20px;
+	align-items:flex-start;
+	padding:24px;
+}
+
+.left-column{
+	width:260px;
+}
+
+.center-column{
+	flex:1;
+	display:flex;
+	justify-content:center;
+}
+
+.card{
+	width:720px;
+	background:var(--panel);
+	border-radius:12px;
+	padding:28px;
+	box-shadow:var(--card-shadow);
+}
+
+.tech-list{
+	background:var(--panel);
+	border-radius:12px;
+	padding:12px;
+	box-shadow:var(--card-shadow);
+}
+.tech-list h3{ margin:0 0 8px 0 }
+.tech-item{ padding:10px 12px; border-radius:8px; cursor:pointer; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between }
+.tech-item:hover{ background: #f3f6fb }
+
+.top-actions{ position:absolute; right:20px; top:12px; display:flex; gap:10px }
+.top-actions .btn{ padding:8px 12px; border-radius:20px; cursor:pointer; border:none }
+.btn-primary{ background:linear-gradient(90deg,#34d399,#06b6d4); color:white }
+.btn-ghost{ background:transparent; border:1px solid rgba(2,6,23,0.06) }
+
+@media (max-width: 900px){
+	.left-column{ display:none }
+	.card{ width: 92%; }
+	.top-actions{ position: static }
+	.page-body{ padding:12px }
+}

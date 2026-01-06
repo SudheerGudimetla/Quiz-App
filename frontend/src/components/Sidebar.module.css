@@ -1,0 +1,231 @@
+:root{
+  --bg: #0f172a0f; /* subtle page tint */
+  --card-bg: #0f172a10; /* translucent card base */
+  --muted: #6b7280;
+  --accent: #06b6d4;
+  --panel: #ffffff;
+  --glass: rgba(255,255,255,0.7);
+  --card-bg: #eef2ff; /* soft card tint (not white) */
+  --panel-dark: #e6eefc; /* slightly darker panel for contrast */
+  --purple-start: #e9d5ff;
+  --purple-end: #c4b5fd;
+  --blue-start: #dbeafe;
+  --blue-end: #bfdbfe;
+
+  --easy-start: #ecfdf5; /* green */
+  --easy-end: #dcfce7;
+  --easy-text: #065f46;
+  --medium-start: #fff7ed; /* orange */
+  --medium-end: #fff1e6;
+  --medium-text: #9a5800;
+  --hard-start: #fff1f2; /* red */
+  --hard-end: #ffe4e6;
+  --hard-text: #9f1239;
+}
+
+.mainContent{
+  padding: 1rem;
+  background: linear-gradient(180deg,#eef2ff 0%, #f6fbff 100%); /* soft blue page background, not white */
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.mobileHeader{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+/* Hide mobile header on desktop */
+@media (min-width: 768px){
+  .mobileHeader{ display: none; }
+}
+
+.menuButton{
+  background: transparent;
+  border: none;
+  padding: 0.35rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.menuButton:hover{ background: rgba(2,6,23,0.04); color: var(--accent); }
+
+.welcomeContainer,
+.resultsContainer,
+.quizContainer,
+.loadingContainer{
+  background: linear-gradient(180deg,var(--card-bg), var(--panel-dark));
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+  color: #0f172a;
+}
+
+.welcomeContainer h2,
+.resultsContainer h2,
+.quizContainer h2{
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.2px;
+}
+
+.resultsContainer p{ color: var(--muted); margin: 0.25rem 0 }
+
+.quizContainer button{
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  margin: 0.45rem 0;
+  border: 1px solid rgba(2,6,23,0.06);
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.quizContainer button:hover{ transform: translateY(-2px); box-shadow: 0 6px 18px rgba(2,6,23,0.06); }
+
+.quizContainer button:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loadingContainer p{ color: var(--muted); }
+
+/* Small utilities */
+.sr-only{
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Layout for two-column page */
+.layout{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+  padding: 18px;
+}
+
+.leftPanel{
+  width:280px;
+  position: sticky;
+  top: 14px;
+  height: calc(100vh - 28px);
+  overflow: auto;
+}
+
+.contentPanel{
+  flex:1;
+}
+
+.sidebarHeader{
+  font-weight:800;
+  padding:14px 12px;
+  font-size:1.05rem;
+  color: #0f172a;
+  background: linear-gradient(90deg,var(--purple-start),var(--blue-end));
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+.techList{
+  list-style:none;
+  margin:0; padding:6px;
+  display:flex; flex-direction:column; gap:10px;
+}
+
+.techItem{
+  padding:12px 14px; border-radius:12px; background: linear-gradient(180deg,var(--panel-dark),var(--card-bg)); box-shadow: 0 8px 28px rgba(2,6,23,0.04); cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 180ms ease;
+}
+
+.techItem:hover{ transform: translateY(-4px); box-shadow: 0 14px 36px rgba(2,6,23,0.06); background: linear-gradient(180deg,#f7f9ff,var(--panel-dark)); }
+
+.welcomeContainer{ max-width:680px; margin: 8px auto }
+
+.countSelector{
+  background: linear-gradient(180deg,var(--panel-dark),var(--card-bg));
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+  max-width: 520px;
+  margin: 12px auto;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+}
+.countButton{
+  padding: 10px 14px;
+  border-radius:8px;
+  border: 1px solid rgba(2,6,23,0.06);
+  background: linear-gradient(90deg,#f8fafc,#fff);
+  cursor:pointer;
+  font-weight:700;
+}
+.countButton:hover{ transform: translateY(-2px); box-shadow: 0 8px 18px rgba(2,6,23,0.06); }
+.cancelButton{ display:none; }
+.levelButton{
+  padding: 8px 12px;
+  border-radius:6px;
+  border: 1px solid rgba(2,6,23,0.06);
+  background: transparent;
+  cursor: pointer;
+}
+.levelActive{
+  background: linear-gradient(90deg,#eef2ff,#e0e7ff);
+  border-color: #c7d2fe;
+}
+.levelRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 12px;
+  border-radius:12px;
+  border: 1px solid rgba(2,6,23,0.04);
+  background: linear-gradient(180deg,var(--panel-dark),var(--card-bg));
+  cursor:pointer;
+}
+.levelRow + .levelRow{ margin-left:8px }
+.levelInfo{ display:flex; align-items:center; gap:8px }
+.countBadge{
+  background: linear-gradient(90deg,#f1f5f9,#ffffff);
+  color: #0f172a;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:0.9rem;
+  border: 1px solid rgba(2,6,23,0.03);
+}
+
+/* colored level indicators */
+.level-easy .countBadge{ background: linear-gradient(90deg,var(--easy-start),var(--easy-end)); color: var(--easy-text); border: none }
+.level-medium .countBadge{ background: linear-gradient(90deg,var(--medium-start),var(--medium-end)); color: var(--medium-text); border: none }
+.level-hard .countBadge{ background: linear-gradient(90deg,var(--hard-start),var(--hard-end)); color: var(--hard-text); border: none }
+
+/* Optional colored left border for level rows */
+.level-easy .levelRow{ border-left: 6px solid #10b981; }
+.level-medium .levelRow{ border-left: 6px solid #fb923c; }
+.level-hard .levelRow{ border-left: 6px solid #ef4444; }
+
+.sidebarDifficulty{
+  margin-top: 12px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+}
+.sidebarCountChooser{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+  padding:8px 12px 12px 12px;
+}
